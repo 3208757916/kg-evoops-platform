@@ -1,0 +1,14 @@
+services:
+  kg-evoops:
+    build: .
+    container_name: kg-evoops
+    ports:
+      - "8000:8000"
+    environment:
+      KG_EVOOPS_DB: /app/data/kg_evoops.sqlite3
+      KG_EVOOPS_SECRET: change-this-secret-in-production
+      KG_EVOOPS_HOST: 0.0.0.0
+      KG_EVOOPS_PORT: 8000
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
